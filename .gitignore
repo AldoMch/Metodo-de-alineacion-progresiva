@@ -1,0 +1,22 @@
+# Ejecutables y binarios de C++
+main
+*.o
+*.out
+*.exe
+
+# Entornos virtuales de Python y caché
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Archivos autogenerados por la ejecución del programa (Descomenta si no quieres subirlos)
+# arbol_guia.png
+# alineamiento_final.txt
+
+# Archivos temporales del sistema y editores
+.DS_Store
+.vscode/
+.idea/
+*.swp
