@@ -44,22 +44,21 @@ int calcularDistanciaNW(const string& sec1, const string& sec2) {
     return dp[m][n];
 }
 
-using Perfil = vector<pair<string, string>>;
 
 // Función de costo de sustitución entre dos caracteres
-inline double costoSustitucion(char c1, char c2) {
+double costoSustitucion(char c1, char c2) {
     if (c1 == 'X' || c2 == 'X') return 0.0;
     if (c1 == c2) return 0.0;
     return 1.0;
 }
 
 // Función de costo de gap contra un carácter
-inline double costoGap(char c) {
+double costoGap(char c) {
     if (c == 'X') return 0.0;
     return 1.0;
 }
 
-Perfil alinearPerfiles(const Perfil& p1, const Perfil& p2) {
+vector<pair<string, string>> alinearPerfiles(const vector<pair<string, string>>& p1, const vector<pair<string, string>>& p2) {
     int m = p1[0].second.length();
     int n = p2[0].second.length();
     
@@ -154,7 +153,7 @@ Perfil alinearPerfiles(const Perfil& p1, const Perfil& p2) {
         }
     }
     
-    Perfil p_final;
+    vector<pair<string, string>> p_final;
     for (size_t k = 0; k < alinea1.size(); ++k) {
         reverse(alinea1[k].begin(), alinea1[k].end());
         p_final.push_back({p1[k].first, alinea1[k]});

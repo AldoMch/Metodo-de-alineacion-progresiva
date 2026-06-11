@@ -56,7 +56,7 @@ int main() {
     cout << "\n--- Construcción del Árbol Guía UPGMA ---\n";
     auto resultado = construirArbolGuia(nombres_secuencias, secuencias, matriz_distancias);
     string arbol = resultado.first;
-    Perfil alineamiento_final = resultado.second;
+    vector<pair<string, string>> alineamiento_final = resultado.second;
     
     cout << "\nÁrbol Guía Resultante (Formato Newick):\n";
     cout << arbol << "\n";

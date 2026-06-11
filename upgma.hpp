@@ -17,9 +17,9 @@ struct NodoUpgma {
     int id_hijo_izquierdo;
     int id_hijo_derecho;
     double altura; // Distancia a la que fueron fusionados
-    Perfil perfil; // Perfil alineado de las secuencias en este clúster
+    vector<pair<string, string>> perfil; // Perfil alineado de las secuencias en este clúster
 
-    NodoUpgma(string nom, int i, int tam, Perfil p = {}) 
+    NodoUpgma(string nom, int i, int tam, vector<pair<string, string>> p = {}) 
         : nombre(nom), id(i), tamano(tam), id_hijo_izquierdo(-1), id_hijo_derecho(-1), altura(0.0), perfil(p) {}
 };
 
@@ -81,7 +81,7 @@ void imprimirArbolLateral(int id_nodo, const vector<NodoUpgma>& nodos, const str
     }
 }
 
-pair<string, Perfil> construirArbolGuia(const vector<string>& nombres_secuencias, const vector<string>& secuencias, const vector<vector<double>>& matriz_inicial) {
+pair<string, vector<pair<string, string>>> construirArbolGuia(const vector<string>& nombres_secuencias, const vector<string>& secuencias, const vector<vector<double>>& matriz_inicial) {
     int n = nombres_secuencias.size();
     if (n == 0) return {"", {}};
     if (n == 1) return {nombres_secuencias[0], {{nombres_secuencias[0], secuencias[0]}}};
@@ -107,7 +107,7 @@ pair<string, Perfil> construirArbolGuia(const vector<string>& nombres_secuencias
         imprimirMatriz(matriz, clusters_activos, nodos);
 
         // Encontrar distancia mínima
-        double dist_minima = std::numeric_limits<double>::max();
+        double dist_minima = numeric_limits<double>::max();
         int min_i = -1, min_j = -1;
         int idx_i = -1, idx_j = -1;
 
@@ -132,7 +132,7 @@ pair<string, Perfil> construirArbolGuia(const vector<string>& nombres_secuencias
         string nuevo_nombre = "C" + to_string(id_actual - n + 1);
         int nuevo_tamano = nodos[min_i].tamano + nodos[min_j].tamano;
         
-        Perfil nuevo_perfil = alinearPerfiles(nodos[min_i].perfil, nodos[min_j].perfil);
+        vector<pair<string, string>> nuevo_perfil = alinearPerfiles(nodos[min_i].perfil, nodos[min_j].perfil);
         
         NodoUpgma nuevo_nodo(nuevo_nombre, id_actual, nuevo_tamano, nuevo_perfil);
         nuevo_nodo.id_hijo_izquierdo = min_i;
