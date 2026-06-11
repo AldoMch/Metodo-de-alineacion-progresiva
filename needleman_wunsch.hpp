@@ -26,8 +26,8 @@ int calcularDistanciaNW(const string& sec1, const string& sec2) {
     for (int i = 1; i <= m; ++i) {
         for (int j = 1; j <= n; ++j) {
             int costo;
-            if (sec1[i - 1] == 'X' || sec2[j - 1] == 'X') {
-                costo = 0; // s(X, a) = s(X, b) = 0
+            if (sec1[i - 1] == '-' || sec2[j - 1] == '-') {
+                costo = 0; // s(-, a) = s(-, b) = 0
             } else if (sec1[i - 1] == sec2[j - 1]) {
                 costo = match; // s(a, a) = 0
             } else {
@@ -47,14 +47,14 @@ int calcularDistanciaNW(const string& sec1, const string& sec2) {
 
 // Función de costo de sustitución entre dos caracteres
 double costoSustitucion(char c1, char c2) {
-    if (c1 == 'X' || c2 == 'X') return 0.0;
+    if (c1 == '-' || c2 == '-') return 0.0;
     if (c1 == c2) return 0.0;
     return 1.0;
 }
 
 // Función de costo de gap contra un carácter
 double costoGap(char c) {
-    if (c == 'X') return 0.0;
+    if (c == '-') return 0.0;
     return 1.0;
 }
 
@@ -144,10 +144,10 @@ vector<pair<string, string>> alinearPerfiles(const vector<pair<string, string>>&
             i--; j--;
         } else if (i > 0 && dir[i][j] == 1) {
             for (size_t k = 0; k < p1.size(); ++k) alinea1[k] += p1[k].second[i - 1];
-            for (size_t k = 0; k < p2.size(); ++k) alinea2[k] += 'X';
+            for (size_t k = 0; k < p2.size(); ++k) alinea2[k] += '-';
             i--;
         } else {
-            for (size_t k = 0; k < p1.size(); ++k) alinea1[k] += 'X';
+            for (size_t k = 0; k < p1.size(); ++k) alinea1[k] += '-';
             for (size_t k = 0; k < p2.size(); ++k) alinea2[k] += p2[k].second[j - 1];
             j--;
         }

@@ -66,7 +66,14 @@ int main() {
         return a.first < b.first;
     });
 
-    cout << "\n--- Alineamiento Múltiple Final ---\n";
+    cout << "\n--- Alineamiento Múltiple Final (Con X) ---\n";
+    for (const auto& par : alineamiento_final) {
+        string seq_with_x = par.second;
+        replace(seq_with_x.begin(), seq_with_x.end(), '-', 'X');
+        cout << par.first << ": " << seq_with_x << "\n";
+    }
+
+    cout << "\n--- Alineamiento Múltiple Final (Sin X) ---\n";
     ofstream out("alineamiento_final.txt");
     for (const auto& par : alineamiento_final) {
         cout << par.first << ": " << par.second << "\n";
